@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Put the Groceries Away</title>
+  <link rel="stylesheet" href="style.css">
+
+  <img 
+  id="fridge" 
+  src="images/fridge.jpg" 
+  alt="Fridge">
+
+  <img 
+  id="bag" 
+  src="images/bag.png" 
+  alt="Grocery bag">
+
+  <script>
+  const names = ["cake", "beer", "carrot", "cuk", "frys", "green", "icecream", "salt", "sketti", "steak", "sushi", "sauce", "milk"];
+  let remaining = [...names];
+  let placed = 0;
+
+  const bag = document.getElementById("bag");
+  const fridge = document.getElementById("fridge");
+  const scoreBox = document.getElementById("score");
+
+  bag.addEventListener("click", () => {
+    if (remaining.length === 0) return;
+
+    const i = Math.floor(Math.random() * remaining.length);
+    const name = remaining.splice(i, 1)[0];
+
+    const item = document.createElement("img");
+    item.className = "item";
+    item.src = "images/" + name + ".png";
+    item.alt = name;
+
+    const r = bag.getBoundingClientRect();
+    item.style.left = r.left + "px";
+    item.style.top = r.top - 100 + "px";
+
+    document.body.appendChild(item);
+    makeDraggable(item);
+  });
+
+  function makeDraggable(el) {
+    el.addEventListener("pointerdown", (e) => {
+      const dx = e.clientX - el.offsetLeft;
+      const dy = e.clientY - el.offsetTop;
+      el.setPointerCapture(e.pointerId);
+
+      el.onpointermove = (ev) => {
+        el.style.left = ev.clientX - dx + "px";
+        el.style.top = ev.clientY - dy + "px";
+      };
+
+      el.onpointerup = () => {
+        el.onpointermove = null;
+        el.onpointerup = null;
+
+        const a = el.getBoundingClientRect();
+        const f = fridge.getBoundingClientRect();
+        const cx = a.left + a.width / 2;
+        const cy = a.top + a.height / 2;
+        const inside = cx > f.left && cx < f.right && cy > f.top && cy < f.bottom;
+
+        if (inside) {
+          el.classList.add("placed"); /* locks it in the fridge */
+          placed++;
+          scoreBox.textContent = "Put away: " + placed + " / " + names.length;
+          if (placed === names.length) {
+            scoreBox.textContent = "All groceries put away! 🎉";
+          }
+        }
+      };
+    });
+  }
+</script>
+
+</head
+<html
+   

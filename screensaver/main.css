@@ -41,10 +41,10 @@ img {
     }
     80% {
         top:500px;
-        left:1000px;
+        left:500px;
     }
     100% {
         top:0px;
-        right:0px;
+        left:0px;
     }
 }

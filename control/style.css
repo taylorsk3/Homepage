@@ -1,0 +1,50 @@
+ body {
+      margin: 0;
+      height: 100vh;
+      background: url("images/room.jpg") center / cover no-repeat;
+      font-family: "Comic Sans MS", cursive;
+      overflow: hidden;
+    }
+    #fridge
+    {
+      position: absolute;
+      left: 0%; 
+      top: 10%;
+      width: 30%; 
+      height: 80%;
+      
+    }
+
+    #bag {
+    position: absolute;
+  right: 3%;
+  bottom: 3%;
+  width: 200px;
+  cursor: pointer;
+  user-select: none;
+}
+    .item {
+      position: absolute;
+      font-size: 60px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+    #score {
+      position: absolute;
+      top: 10px; left: 10px;
+      font-size: 28px;
+      color: white;
+    }
+  
+    .item {
+  position: absolute;
+  width: 90px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.item.placed {
+  pointer-events: none; 
+}
